@@ -4,22 +4,24 @@
 <head>
     <title>cookie</title>
 </head>
-<body>
-
 <%
     String color = "#ffffff";
+    final String COOKIE_NAME = "colorfondo";
 
 
     //BUCLE PARA VER EL VALOR DE LAS COOKIES
     if(request.getCookies() != null){
         for (Cookie cookie : request.getCookies()){
-            if(cookie.getName().equals("colorFondo")){
+            if(cookie.getName().equals(COOKIE_NAME)){
                 color = cookie.getValue();
                 break;
             }
         }
     }
 %>
+<body style="background-color: <%=color%>">
+
+
 
 <h1><%= "Bienvenido" %>
 </h1>
